@@ -11,5 +11,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Test echo
-        run: echo "GitHub Actions chal gaya"
+      - name: Build frontend image
+        run: docker build -t testing-unit-frontend ./frontend
+
+      - name: Build backend image
+        run: docker build -t testing-unit-backend ./backend
