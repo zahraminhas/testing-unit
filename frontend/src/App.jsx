@@ -9,7 +9,7 @@ function App() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/login', { username, password });
+      const res = await axios.post('/api/login', { username, password });
       setMessage(res.data.message);
     } catch (err) {
       setMessage(err.response?.data?.message || 'Login failed');
